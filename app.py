@@ -135,7 +135,10 @@ with tab_run:
     m4.metric("Runtime", f"{elapsed * 1000:.1f} ms")
 
     if extra_info:
-        st.info(extra_info) if "✅" in extra_info else st.warning(extra_info)
+        if "✅" in extra_info:
+            st.success(extra_info)
+        else:
+            st.warning(extra_info)
 
     # Hard Rule / Gap Reporting
     unfilled_shifts = [

@@ -8,12 +8,11 @@ An employee can work at most one block per day. Availability is per
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Demo tab uses the 8-employee hand-built scenario. Greedy leaves one slot empty
-(Mon-afternoon) — that's the point; the flow / backtracking implementations are
-expected to fill it.
+(Mon-afternoon). The Max-Flow and Backtracking tabs fill it.
 
 ## CSV schema
 
@@ -34,9 +33,9 @@ expected to fill it.
 | `shiftsmart/greedy.py` | greedy scheduler | Murphy |
 | `shiftsmart/validator.py` | hard-rule checks + coverage / fairness scoring | Murphy |
 | `shiftsmart/visualize.py` | matplotlib grids (used by app + report) | Murphy |
-| `shiftsmart/backtracking.py` | MRV backtracking **(TODO)** | Graylon |
-| `shiftsmart/flow.py` | flow network + Edmonds-Karp **(TODO)** | Graylon |
-| `shiftsmart/benchmark.py` | benchmark runner **(TODO)** | Graylon |
+| `shiftsmart/backtracking.py` | MRV backtracking with time limit | Graylon |
+| `shiftsmart/flow.py` | flow network + Edmonds-Karp | Graylon |
+| `shiftsmart/benchmark.py` | benchmark runner | Graylon |
 | `app.py` | Streamlit demo | Murphy |
 
 ## Scoring definitions
@@ -48,15 +47,21 @@ expected to fill it.
 ## Tests
 
 ```bash
-pytest
+python -m pytest
 ```
 
-Greedy/loader/generator/validator tests run; backtracking/flow tests are
-skipped until Graylon implements them.
+All algorithms are fully tested. Flow is cross-checked against NetworkX on multiple sizes. Backtracking is cross-checked against Flow on small inputs. 
 
 ## Generating CSVs from the command line
 
 ```bash
 python -m shiftsmart.generator
 # writes data/demo/ and data/random_seed42/
+```
+
+## Running the Benchmarks
+
+```bash
+python -m shiftsmart.benchmark
+# outputs to benchmark_out/ (results CSV, summary CSV, and charts)
 ```
